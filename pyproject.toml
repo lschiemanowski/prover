@@ -1,0 +1,16 @@
+[project]
+name = "prover"
+version = "0.1.0"
+description = "A minimal, educational Lean 4 theorem-proving harness (model + best-first search)"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.6",
+    "tokenizers>=0.21",
+    "numpy>=2.0",
+    "pyyaml>=6.0.3",
+    "safetensors>=0.8.0",
+    "huggingface-hub>=2.4.0",
+]
+
+[tool.uv]
+package = false

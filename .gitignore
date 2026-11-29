@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# model checkpoints (large; to be published on Hugging Face)
+models/*.pt

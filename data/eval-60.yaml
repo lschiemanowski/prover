@@ -1,0 +1,928 @@
+name: eval-60
+cases:
+- name: basic-problems/problem-1
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {K V : Type*} [CommRing K] [AddCommGroup V] [Module K V]\n      (f : Module.End\
+      \ K V) (hf : IsNilpotent f),\n    IsUnit (1 - f)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_1
+      license: Apache-2.0
+- name: basic-problems/problem-5
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {\U0001D55C E ι : Type*} [RCLike \U0001D55C] [NormedAddCommGroup E] [InnerProductSpace\
+      \ \U0001D55C E] [Fintype ι]\n      [CompleteSpace E]\n      (T : E →L[\U0001D55C] E)\n      (b :\
+      \ OrthonormalBasis ι \U0001D55C E)\n      (hb : ∀ i, ∃ μ : \U0001D55C, T (b i) = μ • b i),\n   \
+      \ IsStarNormal T\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: functional-analysis
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_5
+      license: Apache-2.0
+- name: basic-problems/problem-6
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ (n : ℕ),\n    (∑ k ∈ Finset.range (n + 1), k ^ 3) = ((n * (n + 1)) / 2)\
+      \ ^ 2\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_6
+      license: Apache-2.0
+- name: basic-problems/problem-7
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {R : Type*} [Field R] [Invertible (2 : R)] (n : ℕ) (A : Matrix (Fin n)\
+      \ (Fin n) R),\n    ∃! p : Matrix (Fin n) (Fin n) R × Matrix (Fin n) (Fin n) R,\n        Matrix.IsSymm\
+      \ p.1 ∧ p.2.transpose = -p.2 ∧ A = p.1 + p.2\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_7
+      license: Apache-2.0
+- name: basic-problems/problem-8
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {G : Type*} [Group G] (h : ∀ g : G, g ^ 2 = 1),\n    ∀ a b : G, a * b\
+      \ = b * a\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: group-theory
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_8
+      license: Apache-2.0
+- name: basic-problems/problem-15
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ (n : ℕ),\n    (∑ k ∈ Finset.range (n + 1), Nat.choose n k) = 2 ^ n\n\n\
+      end FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_15
+      license: Apache-2.0
+- name: basic-problems/problem-36
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {X : Type*} [PseudoMetricSpace X]\n      (u : Nat → X) (hu : CauchySeq\
+      \ u)\n      (phi : Nat → Nat) (hphi : StrictMono phi)\n      (l : X) (hsub : Tendsto (fun n => u\
+      \ (phi n)) atTop (nhds l)),\n    Tendsto u atTop (nhds l)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: analysis
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_36
+      license: Apache-2.0
+- name: basic-problems/problem-47
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {X : Type*} [MetricSpace X] (K A : Set X)\n      (hK : IsCompact K) (hA\
+      \ : IsClosed A) (hKA : Disjoint K A),\n    ∃ delta > 0, ∀ x ∈ K, ∀ y ∈ A, delta ≤ dist x y\n\nend\
+      \ FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: topology
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_47
+      license: Apache-2.0
+- name: basic-problems/problem-50
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {X : Type*} [MetricSpace X] [CompactSpace X]\n      (f : X → X) (hf :\
+      \ Continuous f) (hfix : ∀ x : X, f x ≠ x),\n    ∃ eps > 0, ∀ x : X, eps ≤ dist x (f x)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: topology
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_50
+      license: Apache-2.0
+- name: basic-problems/problem-54
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ (f : Real → Real) (hf : ContinuousOn f (Set.Icc (0 : Real) 1))\n     \
+      \ (hint : ∫ x in (0 : Real)..1, f x = 0),\n    ∃ x ∈ Set.Icc (0 : Real) 1, f x = 0\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: analysis
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_54
+      license: Apache-2.0
+- name: basic-problems/problem-64
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {R : Type*} [CommRing R] [IsDomain R] [Finite R],\n    IsField R\n\nend\
+      \ FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: algebra
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_64
+      license: Apache-2.0
+- name: basic-problems/problem-67
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nopen Filter\n\nopen scoped Pointwise\n\n\
+      def Target : Prop :=\n  ∀ {R : Type*} [CommRing R] [Nontrivial R] {n : Nat} (hn : 2 ≤ n),\n    ∃\
+      \ A B : Matrix.GeneralLinearGroup (Fin n) R, A * B ≠ B * A\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: adapted
+      source: Basic problems collection
+      source_id: problem_67
+      license: Apache-2.0
+- name: challenge-problems/polya-enumeration
+  inputs:
+    source: "import Mathlib.Data.Set.Card\nimport Mathlib.GroupTheory.GroupAction.Quotient\n\nnamespace\
+      \ FormalizerProblem\n\nvariable (G X C : Type*) [Group G] [MulAction G X]\n\ninstance coloringMulAction\
+      \ : MulAction G (X → C) where\n  smul g f := fun x => f (g⁻¹ • x)\n  one_smul f := by\n    funext\
+      \ x\n    change f ((1 : G)⁻¹ • x) = f x\n    rw [inv_one, one_smul]\n  mul_smul g h f := by\n  \
+      \  funext x\n    change f ((g * h)⁻¹ • x) = f (h⁻¹ • (g⁻¹ • x))\n    rw [mul_inv_rev, mul_smul]\n\
+      \nnoncomputable def fixedColoringCount [Fintype X] [Fintype C] (g : G) : ℕ :=\n  Nat.card {f : X\
+      \ → C // g • f = f}\n\nnoncomputable def coloringOrbitCount [Fintype X] [Fintype C] : ℕ :=\n  Nat.card\
+      \ (Quotient (MulAction.orbitRel G (X → C)))\n\ndef Target : Prop :=\n  ∀ (G X C : Type*) [Group\
+      \ G] [MulAction G X] [Fintype G] [Fintype X] [Fintype C],\n    coloringOrbitCount (G := G) (X :=\
+      \ X) (C := C) * Fintype.card G =\n      ∑ g : G, fixedColoringCount (G := G) (X := X) (C := C) g\n\
+      \nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: adapted
+      source: Challenge problems collection
+      source_id: problem_10
+      license: Apache-2.0
+- name: challenge-problems/majorization
+  inputs:
+    source: "import Mathlib.Analysis.Convex.Birkhoff\n\nnamespace FormalizerProblem\n\nopen Matrix Set\n\
+      \ndef InPermutationConvexHull {n : Type*} [Fintype n] [DecidableEq n]\n    (x y : n → ℝ) : Prop\
+      \ :=\n  x ∈ convexHull ℝ {z : n → ℝ | ∃ σ : Equiv.Perm n, z = fun i => y (σ i)}\n\ndef InDoublyStochasticImage\
+      \ {n : Type*} [Fintype n] [DecidableEq n]\n    (x y : n → ℝ) : Prop :=\n  ∃ M : Matrix n n ℝ, M\
+      \ ∈ doublyStochastic ℝ n ∧ M *ᵥ y = x\n\ndef Target : Prop :=\n  ∀ {n : Type*} [Fintype n] [DecidableEq\
+      \ n] (x y : n → ℝ),\n    InPermutationConvexHull x y ↔ InDoublyStochasticImage x y\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: adapted
+      source: Challenge problems collection
+      source_id: problem_8
+      license: Apache-2.0
+- name: eval-60/product-equation-reconstruction
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (G : Type*) [Group\
+      \ G] (x y z : G),\n    x * y = z ↔ x = z * y⁻¹ ∧ y = x⁻¹ * z\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: group-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: product-equation-reconstruction
+      license: Apache-2.0
+      reference: null
+- name: eval-60/commuting-involutions-compose
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) (f\
+      \ g : α → α),\n    Function.Involutive f →\n    Function.Involutive g →\n    (∀ x, f (g x) = g (f\
+      \ x)) →\n    Function.Involutive (f ∘ g)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: group-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: commuting-involutions-compose
+      license: Apache-2.0
+      reference: null
+- name: eval-60/geometric-sum-telescoping
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef geomSum {R : Type*} [Ring R] (x : R)\
+      \ : Nat → R\n  | 0 => 0\n  | n + 1 => geomSum x n + x ^ n\n\ndef Target : Prop :=\n  ∀ (R : Type*)\
+      \ [CommRing R] (x : R) (n : Nat),\n    (x - 1) * geomSum x n = x ^ n - 1\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: ring-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: geometric-sum-telescoping
+      license: Apache-2.0
+      reference: null
+- name: eval-60/three-variable-square-expansion
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (R : Type*) [CommRing\
+      \ R] (a b c : R),\n    (a + b + c) ^ 2 =\n      a ^ 2 + b ^ 2 + c ^ 2 + 2 * a * b + 2 * a * c +\
+      \ 2 * b * c\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: ring-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: three-variable-square-expansion
+      license: Apache-2.0
+      reference: null
+- name: eval-60/group-sandwich-cancellation
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (G : Type*) [Group\
+      \ G] (a b c : G),\n    a * b * c = a → b * c = 1\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: group-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: group-sandwich-cancellation
+      license: Apache-2.0
+      reference: null
+- name: eval-60/consecutive-product-even
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ n : Int, 2 ∣ n\
+      \ * (n + 1)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: number-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: consecutive-product-even
+      license: Apache-2.0
+      reference: null
+- name: eval-60/divisibility-difference-of-squares
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (d a b : Int),\
+      \ d ∣ (a - b) → d ∣ (a ^ 2 - b ^ 2)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: number-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: divisibility-difference-of-squares
+      license: Apache-2.0
+      reference: null
+- name: eval-60/odd-affine-sum-is-even
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef EvenZ (n : Int) : Prop := ∃ k, n = 2\
+      \ * k\ndef OddZ (n : Int) : Prop := ∃ k, n = 2 * k + 1\n\ndef Target : Prop :=\n  ∀ (a b : Int),\
+      \ OddZ a → OddZ b → EvenZ (3 * a + 5 * b)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: number-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: odd-affine-sum-is-even
+      license: Apache-2.0
+      reference: null
+- name: eval-60/consecutive-bezout-certificate
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ n : Int, ∃ u v\
+      \ : Int, u * n + v * (n + 1) = 1\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: number-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: consecutive-bezout-certificate
+      license: Apache-2.0
+      reference: null
+- name: eval-60/affine-congruence-preservation
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Congruent (m a b : Int) : Prop := m\
+      \ ∣ (a - b)\n\ndef Target : Prop :=\n  ∀ (m a b r s : Int),\n    Congruent m a b → Congruent m (r\
+      \ * a + s) (r * b + s)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: number-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: affine-congruence-preservation
+      license: Apache-2.0
+      reference: null
+- name: eval-60/alternating-weave-length
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef weave {α : Type*} : List α → List α\
+      \ → List α\n  | [], ys => ys\n  | xs, [] => xs\n  | x :: xs, y :: ys => x :: y :: weave xs ys\n\n\
+      def Target : Prop :=\n  ∀ (α : Type*) (xs ys : List α),\n    (weave xs ys).length = xs.length +\
+      \ ys.length\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: alternating-weave-length
+      license: Apache-2.0
+      reference: null
+- name: eval-60/double-each-reversal
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef doubleEach {α : Type*} : List α → List\
+      \ α\n  | [] => []\n  | x :: xs => x :: x :: doubleEach xs\n\ndef Target : Prop :=\n  ∀ (α : Type*)\
+      \ (xs : List α),\n    (doubleEach xs).length = 2 * xs.length ∧\n    (doubleEach xs).reverse = doubleEach\
+      \ xs.reverse\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: double-each-reversal
+      license: Apache-2.0
+      reference: null
+- name: eval-60/predicate-partition-length
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef select {α : Type*} (p : α → Prop) [DecidablePred\
+      \ p] : List α → List α\n  | [] => []\n  | x :: xs => if p x then x :: select p xs else select p\
+      \ xs\n\ndef reject {α : Type*} (p : α → Prop) [DecidablePred p] : List α → List α\n  | [] => []\n\
+      \  | x :: xs => if p x then reject p xs else x :: reject p xs\n\ndef Target : Prop :=\n  ∀ (α :\
+      \ Type*) (p : α → Prop) [DecidablePred p] (xs : List α),\n    (select p xs).length + (reject p xs).length\
+      \ = xs.length\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: predicate-partition-length
+      license: Apache-2.0
+      reference: null
+- name: eval-60/erase-insert-cardinality-recovery
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) [DecidableEq\
+      \ α] (s : Finset α) (a : α),\n    a ∈ s →\n      insert a (s.erase a) = s ∧ (s.erase a).card + 1\
+      \ = s.card\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: combinatorics
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: erase-insert-cardinality-recovery
+      license: Apache-2.0
+      reference: null
+- name: eval-60/clamp-bounds-and-idempotence
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef clamp {α : Type*} [LinearOrder α] (lo\
+      \ hi x : α) : α :=\n  max lo (min hi x)\n\ndef Target : Prop :=\n  ∀ (α : Type*) [LinearOrder α]\
+      \ (lo hi x : α),\n    lo ≤ hi →\n      lo ≤ clamp lo hi x ∧\n      clamp lo hi x ≤ hi ∧\n      clamp\
+      \ lo hi (clamp lo hi x) = clamp lo hi x\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: order-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: clamp-bounds-and-idempotence
+      license: Apache-2.0
+      reference: null
+- name: eval-60/closed-interval-intersection-normal-form
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) [LinearOrder\
+      \ α] (a b c d : α),\n    Set.Icc a b ∩ Set.Icc c d = Set.Icc (max a c) (min b d)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: order-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: closed-interval-intersection-normal-form
+      license: Apache-2.0
+      reference: null
+- name: eval-60/commuting-closure-composition
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) [Preorder\
+      \ α] (c d : α → α),\n    Monotone c → Monotone d →\n    (∀ x, x ≤ c x) → (∀ x, x ≤ d x) →\n    (∀\
+      \ x, c (c x) = c x) → (∀ x, d (d x) = d x) →\n    (∀ x, c (d x) = d (c x)) →\n      Monotone (c\
+      \ ∘ d) ∧\n      (∀ x, x ≤ (c ∘ d) x) ∧\n      (∀ x, (c ∘ d) ((c ∘ d) x) = (c ∘ d) x)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: order-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: commuting-closure-composition
+      license: Apache-2.0
+      reference: null
+- name: eval-60/linear-order-distributive-pair
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) [LinearOrder\
+      \ α] (a b c : α),\n    min a (max b c) = max (min a b) (min a c) ∧\n    max a (min b c) = min (max\
+      \ a b) (max a c)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: order-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: linear-order-distributive-pair
+      license: Apache-2.0
+      reference: null
+- name: eval-60/preimage-boolean-algebra
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α β : Type*)\
+      \ (f : α → β) (A B : Set β),\n    f ⁻¹' (A ∩ B) = (f ⁻¹' A) ∩ (f ⁻¹' B) ∧\n    f ⁻¹' (A \\ B) =\
+      \ (f ⁻¹' A) \\ (f ⁻¹' B) ∧\n    f ⁻¹' Aᶜ = (f ⁻¹' A)ᶜ\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: set-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: preimage-boolean-algebra
+      license: Apache-2.0
+      reference: null
+- name: eval-60/symmetric-difference-algebra
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef symmDiff {α : Type*} (A B : Set α) :\
+      \ Set α :=\n  (A \\ B) ∪ (B \\ A)\n\ndef Target : Prop :=\n  ∀ (α : Type*) (A B C : Set α),\n  \
+      \  symmDiff A B = symmDiff B A ∧\n    symmDiff A A = ∅ ∧\n    symmDiff (symmDiff A B) C = symmDiff\
+      \ A (symmDiff B C)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: set-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: symmetric-difference-algebra
+      license: Apache-2.0
+      reference: null
+- name: eval-60/image-preimage-cancellation-pair
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α β : Type*)\
+      \ (f : α → β) (A : Set α) (B : Set β),\n    Function.Injective f → Function.Surjective f →\n   \
+      \   f ⁻¹' (f '' A) = A ∧ f '' (f ⁻¹' B) = B\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: set-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: image-preimage-cancellation-pair
+      license: Apache-2.0
+      reference: null
+- name: eval-60/indexed-set-de-morgan-pair
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (ι α : Type*)\
+      \ (A : ι → Set α),\n    (⋃ i, A i)ᶜ = ⋂ i, (A i)ᶜ ∧\n    (⋂ i, A i)ᶜ = ⋃ i, (A i)ᶜ\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: set-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: indexed-set-de-morgan-pair
+      license: Apache-2.0
+      reference: null
+- name: eval-60/relation-pullback-preserves-equivalence
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef pullback {α β : Type*} (r : β → β →\
+      \ Prop) (f : α → β) : α → α → Prop :=\n  fun x y => r (f x) (f y)\n\ndef Target : Prop :=\n  ∀ (α\
+      \ β : Type*) (r : β → β → Prop) (f : α → β),\n    (∀ x, r x x) →\n    (∀ x y, r x y → r y x) →\n\
+      \    (∀ x y z, r x y → r y z → r x z) →\n      (∀ x, pullback r f x x) ∧\n      (∀ x y, pullback\
+      \ r f x y → pullback r f y x) ∧\n      (∀ x y z, pullback r f x y → pullback r f y z → pullback\
+      \ r f x z)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: logic
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: relation-pullback-preserves-equivalence
+      license: Apache-2.0
+      reference: null
+- name: eval-60/quantifier-distribution-pair
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) (P\
+      \ Q : α → Prop),\n    ((∀ x, P x ∧ Q x) ↔ (∀ x, P x) ∧ (∀ x, Q x)) ∧\n    ((∃ x, P x ∨ Q x) ↔ (∃\
+      \ x, P x) ∨ (∃ x, Q x))\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: logic
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: quantifier-distribution-pair
+      license: Apache-2.0
+      reference: null
+- name: eval-60/constructive-currying-package
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ A B C : Prop,\n\
+      \    ((A ∧ B → C) ↔ (A → B → C)) ∧\n    ((A → B ∧ C) ↔ (A → B) ∧ (A → C))\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: logic
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: constructive-currying-package
+      license: Apache-2.0
+      reference: null
+- name: eval-60/pair-shear-composition
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef shear {R : Type*} [Ring R] (k : R) (v\
+      \ : R × R) : R × R :=\n  (v.1 + k * v.2, v.2)\n\ndef Target : Prop :=\n  ∀ (R : Type*) [CommRing\
+      \ R] (a b : R) (v : R × R),\n    shear (-a) (shear a v) = v ∧\n    shear a (shear b v) = shear (a\
+      \ + b) v\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: pair-shear-composition
+      license: Apache-2.0
+      reference: null
+- name: eval-60/two-by-two-transpose-invariants
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nstructure Mat2 (R : Type*) where\n  a11\
+      \ : R\n  a12 : R\n  a21 : R\n  a22 : R\n\ndef transpose {R : Type*} (A : Mat2 R) : Mat2 R :=\n \
+      \ ⟨A.a11, A.a21, A.a12, A.a22⟩\n\ndef trace {R : Type*} [Add R] (A : Mat2 R) : R := A.a11 + A.a22\n\
+      def det {R : Type*} [CommRing R] (A : Mat2 R) : R :=\n  A.a11 * A.a22 - A.a12 * A.a21\n\ndef Target\
+      \ : Prop :=\n  ∀ (R : Type*) [CommRing R] (A : Mat2 R),\n    transpose (transpose A) = A ∧\n   \
+      \ trace (transpose A) = trace A ∧\n    det (transpose A) = det A\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: two-by-two-transpose-invariants
+      license: Apache-2.0
+      reference: null
+- name: eval-60/bilinear-pair-expansion
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef addPair {R : Type*} [Add R] (u v : R\
+      \ × R) : R × R :=\n  (u.1 + v.1, u.2 + v.2)\n\ndef scalePair {R : Type*} [Mul R] (a : R) (u : R\
+      \ × R) : R × R :=\n  (a * u.1, a * u.2)\n\ndef dotPair {R : Type*} [Semiring R] (u v : R × R) :\
+      \ R :=\n  u.1 * v.1 + u.2 * v.2\n\ndef Target : Prop :=\n  ∀ (R : Type*) [CommRing R] (a b : R)\
+      \ (u v w : R × R),\n    dotPair (addPair (scalePair a u) (scalePair b v)) w =\n      a * dotPair\
+      \ u w + b * dotPair v w ∧\n    dotPair u v = dotPair v u\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: bilinear-pair-expansion
+      license: Apache-2.0
+      reference: null
+- name: eval-60/determinant-shear-invariance
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef addScaled (u : Int × Int) (k : Int)\
+      \ (v : Int × Int) : Int × Int :=\n  (u.1 + k * v.1, u.2 + k * v.2)\n\ndef area (u v : Int × Int)\
+      \ : Int := u.1 * v.2 - u.2 * v.1\n\ndef Target : Prop :=\n  ∀ (u v : Int × Int) (k : Int),\n   \
+      \ area (addScaled u k v) v = area u v ∧\n    area u (addScaled v k u) = area u v\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: linear-algebra
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: determinant-shear-invariance
+      license: Apache-2.0
+      reference: null
+- name: eval-60/midpoint-reflection-laws
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\nnoncomputable def midpoint (x y : Real)\
+      \ : Real := (x + y) / 2\ndef reflect (center x : Real) : Real := 2 * center - x\n\ndef Target :\
+      \ Prop :=\n  ∀ x y center : Real,\n    midpoint x y = midpoint y x ∧\n    reflect (midpoint x y)\
+      \ x = y ∧\n    reflect center (reflect center x) = x\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: affine-geometry
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: midpoint-reflection-laws
+      license: Apache-2.0
+      reference: null
+- name: eval-60/oriented-area-translation-invariance
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef translate (t p : Real × Real) : Real\
+      \ × Real :=\n  (p.1 + t.1, p.2 + t.2)\ndef subtract (p q : Real × Real) : Real × Real :=\n  (p.1\
+      \ - q.1, p.2 - q.2)\ndef det2 (u v : Real × Real) : Real :=\n  u.1 * v.2 - u.2 * v.1\n\ndef Target\
+      \ : Prop :=\n  ∀ p q r t : Real × Real,\n    det2 (subtract (translate t q) (translate t p))\n \
+      \       (subtract (translate t r) (translate t p)) =\n      det2 (subtract q p) (subtract r p)\n\
+      \nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: affine-geometry
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: oriented-area-translation-invariance
+      license: Apache-2.0
+      reference: null
+- name: eval-60/squared-distance-translation-invariance
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef translate (t p : Real × Real) : Real\
+      \ × Real := (p.1 + t.1, p.2 + t.2)\ndef sqDistance (p q : Real × Real) : Real :=\n  (p.1 - q.1)\
+      \ ^ 2 + (p.2 - q.2) ^ 2\n\ndef Target : Prop :=\n  ∀ p q t : Real × Real,\n    sqDistance (translate\
+      \ t p) (translate t q) = sqDistance p q\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: metric-geometry
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: squared-distance-translation-invariance
+      license: Apache-2.0
+      reference: null
+- name: eval-60/parallelogram-coordinate-identity
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef addVec (u v : Real × Real) : Real ×\
+      \ Real := (u.1 + v.1, u.2 + v.2)\ndef subVec (u v : Real × Real) : Real × Real := (u.1 - v.1, u.2\
+      \ - v.2)\ndef normSq (u : Real × Real) : Real := u.1 ^ 2 + u.2 ^ 2\n\ndef Target : Prop :=\n  ∀\
+      \ u v : Real × Real,\n    normSq (addVec u v) + normSq (subVec u v) =\n      2 * normSq u + 2 *\
+      \ normSq v\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: metric-geometry
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: parallelogram-coordinate-identity
+      license: Apache-2.0
+      reference: null
+- name: eval-60/absolute-value-three-point-bounds
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ x y z : Real,\n\
+      \    |x - z| ≤ |x - y| + |y - z| ∧\n    abs (abs x - abs y) ≤ abs (x - y)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: real-analysis
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: absolute-value-three-point-bounds
+      license: Apache-2.0
+      reference: null
+- name: eval-60/midpoint-square-convexity
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ x y : Real, ((x\
+      \ + y) / 2) ^ 2 ≤ (x ^ 2 + y ^ 2) / 2\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: real-analysis
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: midpoint-square-convexity
+      license: Apache-2.0
+      reference: null
+- name: eval-60/nonnegative-weighted-interval
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ x y a b : Real,\n\
+      \    x ≤ y → 0 ≤ a → 0 ≤ b →\n      (a + b) * x ≤ a * x + b * y ∧\n      a * x + b * y ≤ (a + b)\
+      \ * y\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: real-analysis
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: nonnegative-weighted-interval
+      license: Apache-2.0
+      reference: null
+- name: eval-60/affine-distance-scaling
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ a b x y : Real,\n\
+      \    |(a * x + b) - (a * y + b)| = |a| * |x - y|\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: real-analysis
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: affine-distance-scaling
+      license: Apache-2.0
+      reference: null
+- name: eval-60/continuous-pair-and-composite
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α β γ δ : Type*)\
+      \ [TopologicalSpace α] [TopologicalSpace β]\n      [TopologicalSpace γ] [TopologicalSpace δ]\n \
+      \     (f : α → β) (g : α → γ) (h : β → δ),\n    Continuous f → Continuous g → Continuous h →\n \
+      \     Continuous (fun x => (f x, g x)) ∧ Continuous (h ∘ f)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: easy
+    split: validation
+    domain: topology
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: continuous-pair-and-composite
+      license: Apache-2.0
+      reference: null
+- name: eval-60/closed-equalizer-inside-closed-set
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α β : Type*)\
+      \ [TopologicalSpace α] [TopologicalSpace β] [T2Space β]\n      (f g : α → β) (K : Set α),\n    Continuous\
+      \ f → Continuous g → IsClosed K →\n      IsClosed {x | f x = g x} ∧ IsClosed (K ∩ {x | f x = g x})\n\
+      \nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: topology
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: closed-equalizer-inside-closed-set
+      license: Apache-2.0
+      reference: null
+- name: eval-60/compact-set-is-closed-and-closure-stable
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef Target : Prop :=\n  ∀ (α : Type*) [TopologicalSpace\
+      \ α] [T2Space α] (K : Set α),\n    IsCompact K → closure K = K ∧ IsClosed K\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: topology
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: compact-set-is-closed-and-closure-stable
+      license: Apache-2.0
+      reference: null
+- name: eval-60/walk-concatenation
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ninductive Walk {V : Type*} (edge : V → V\
+      \ → Prop) : V → V → Prop\n  | nil (v) : Walk edge v v\n  | cons {a b c} : edge a b → Walk edge b\
+      \ c → Walk edge a c\n\ndef Target : Prop :=\n  ∀ (V : Type*) (edge : V → V → Prop) (a b c : V),\n\
+      \    Walk edge a b → Walk edge b c → Walk edge a c\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: graph-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: walk-concatenation
+      license: Apache-2.0
+      reference: null
+- name: eval-60/walk-map-under-homomorphism
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ninductive Walk {V : Type*} (edge : V → V\
+      \ → Prop) : V → V → Prop\n  | nil (v) : Walk edge v v\n  | cons {a b c} : edge a b → Walk edge b\
+      \ c → Walk edge a c\n\ndef Target : Prop :=\n  ∀ (V W : Type*) (edgeV : V → V → Prop) (edgeW : W\
+      \ → W → Prop)\n      (f : V → W),\n    (∀ x y, edgeV x y → edgeW (f x) (f y)) →\n    ∀ a b, Walk\
+      \ edgeV a b → Walk edgeW (f a) (f b)\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: graph-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: walk-map-under-homomorphism
+      license: Apache-2.0
+      reference: null
+- name: eval-60/even-walk-preserves-two-color
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ninductive EvenWalk {V : Type*} (edge : V\
+      \ → V → Prop) : V → V → Prop\n  | stay (v) : EvenWalk edge v v\n  | pair {a b c d} :\n      edge\
+      \ a b → edge b c → EvenWalk edge c d → EvenWalk edge a d\n\ndef Target : Prop :=\n  ∀ (V : Type*)\
+      \ (edge : V → V → Prop) (color : V → Bool),\n    (∀ x y, edge x y → color y = !color x) →\n    ∀\
+      \ a b, EvenWalk edge a b → color a = color b\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: graph-theory
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: even-walk-preserves-two-color
+      license: Apache-2.0
+      reference: null
+- name: eval-60/affine-integer-recurrence
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef affineSeq (step start : Int) : Nat →\
+      \ Int\n  | 0 => start\n  | n + 1 => affineSeq step start n + step\n\ndef Target : Prop :=\n  ∀ (step\
+      \ start : Int) (n : Nat),\n    affineSeq step start n = start + n * step ∧\n    affineSeq step start\
+      \ (n + 1) - affineSeq step start n = step\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: sequences
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: affine-integer-recurrence
+      license: Apache-2.0
+      reference: null
+- name: eval-60/paired-involution-iteration
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef pairedIter {α : Type*} (f : α → α) (x\
+      \ : α) : Nat → α\n  | 0 => x\n  | n + 1 => f (f (pairedIter f x n))\n\ndef Target : Prop :=\n  ∀\
+      \ (α : Type*) (f : α → α) (x : α),\n    Function.Involutive f →\n    ∀ n, pairedIter f x n = x ∧\
+      \ f (pairedIter f x n) = f x\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: sequences
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: paired-involution-iteration
+      license: Apache-2.0
+      reference: null
+- name: eval-60/quadratic-second-difference
+  inputs:
+    source: "import Mathlib\n\nnamespace FormalizerProblem\n\ndef quadraticSeq (a b c : Int) (n : Nat)\
+      \ : Int :=\n  a * (n : Int) ^ 2 + b * n + c\n\ndef Target : Prop :=\n  ∀ (a b c : Int) (n : Nat),\n\
+      \    quadraticSeq a b c (n + 2) - 2 * quadraticSeq a b c (n + 1) +\n        quadraticSeq a b c n\
+      \ = 2 * a ∧\n    quadraticSeq a b c 0 = c\n\nend FormalizerProblem\n"
+  metadata:
+    difficulty: medium
+    split: validation
+    domain: sequences
+    provenance:
+      origin: original
+      source: Formalizer baseline-eval-v2 clean-room construction
+      source_id: quadratic-second-difference
+      license: Apache-2.0
+      reference: null
