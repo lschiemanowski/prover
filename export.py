@@ -1,13 +1,13 @@
 """Export the training checkpoints in models/ into folders that can go on Hugging Face.
 
-    python export.py                                # models/*.pt -> build/hf/<stage>/
+    python export.py                                # models/*.pt -> build/hf/<name>/
     python export.py --push lschiemanowski/prover   # ... and upload them
 
 Each folder is self-contained:
 
-    <stage>/config.json        the model's hyperparameters (model.Config)
-    <stage>/model.safetensors  the weights in bfloat16
-    <stage>/tokenizer.json     the tokenizer
+    <name>/config.json         the model's hyperparameters (model.Config)
+    <name>/model.safetensors   the weights in bfloat16
+    <name>/tokenizer.json      the tokenizer
 
 safetensors stores plain arrays, so unlike a pickled .pt file, loading it cannot run code.
 It cannot store two names for one tensor, so the output head, which is the embedding
@@ -48,9 +48,9 @@ def main() -> None:
 
     tokenizer = args.models / "tokenizer/tokenizer.json"
     for ckpt in sorted(args.models.glob("*.pt")):
-        stage = ckpt.stem.removeprefix("lean_220m_")  # lean_220m_sft.pt -> sft
-        export(ckpt, tokenizer, args.out / stage)
-        print(f"{ckpt.name} -> {args.out / stage}")
+        name = ckpt.stem.removeprefix("lean_").replace("_", "-")  # lean_220m_sft.pt -> 220m-sft
+        export(ckpt, tokenizer, args.out / name)
+        print(f"{ckpt.name} -> {args.out / name}")
 
     if args.push:
         from huggingface_hub import HfApi

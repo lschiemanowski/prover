@@ -3,8 +3,8 @@
     python prove.py                                    # all of data/eval-60.yaml
     python prove.py group-sandwich-cancellation -v     # one problem, printing the search
     python prove.py --dataset other.yaml               # another dataset in the same format
-    python prove.py --model sft                        # another model: pretrained, sft or grpo
-    python prove.py --model build/hf/sft               # a local folder, as written by export.py
+    python prove.py --model 300m-sft                   # another model: {220m,300m}-{pretrained,sft,grpo}
+    python prove.py --model build/hf/300m-sft          # a local folder, as written by export.py
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*", help="problems to prove (default: all of them)")
     ap.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
-    ap.add_argument("--model", default="grpo", help=f"a folder of {HF_REPO}, or a local folder")
+    ap.add_argument("--model", default="220m-grpo", help=f"a folder of {HF_REPO}, or a local folder")
     ap.add_argument("--mathlib", type=Path, default=DEFAULT_MATHLIB)
     ap.add_argument("--expansions", type=int, default=32, help="states to expand per theorem")
     ap.add_argument("--samples", type=int, default=16, help="tactics sampled per expansion")
@@ -57,7 +57,7 @@ def main() -> None:
     if not model_dir.is_dir():  # download it (once; later runs use the local cache)
         model_dir = Path(snapshot_download(HF_REPO, allow_patterns=[f"{args.model}/*"])) / args.model
     if not (model_dir / "config.json").exists():
-        ap.error(f"no model {args.model!r}: expected pretrained, sft, grpo or a local folder")
+        ap.error(f"no model {args.model!r}: expected e.g. 220m-grpo, 300m-sft or a local folder")
     model = load_model(model_dir, device)
     tok = load_tokenizer(str(model_dir / "tokenizer.json"))
     # The REPL imports, once at startup, every module any of the problems imports.
